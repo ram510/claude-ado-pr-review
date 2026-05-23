@@ -1,0 +1,16 @@
+# User configuration — never commit this
+config.py
+
+# Generated output
+digests/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# macOS
+.DS_Store

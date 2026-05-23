@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd user agent for pr_review_daemon.py
+  See docs/macos-launchd.md for full setup instructions.
+
+  HOW TO USE:
+  1. Copy this file to ~/Library/LaunchAgents/com.yourcompany.pr-review-daemon.plist
+  2. Replace REPLACE_WITH_ABSOLUTE_REPO_PATH with the absolute path to this repo
+  3. Adjust the Hour entries to your preferred schedule
+  4. Run: launchctl load ~/Library/LaunchAgents/com.yourcompany.pr-review-daemon.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.pr-review-daemon</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>REPLACE_WITH_ABSOLUTE_REPO_PATH/cron_pr_review.sh</string>
+    </array>
+
+    <!--
+      Schedule: adjust Hour values to your preferred times (24-hour, local time).
+      Example below runs at 8AM, 11AM, 2PM, 5PM, 8PM, 11PM.
+    -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>0</integer></dict>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>REPLACE_WITH_YOUR_HOME_PATH</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <!-- Logs — adjust paths as needed -->
+    <key>StandardOutPath</key>
+    <string>REPLACE_WITH_YOUR_HOME_PATH/.claude/pr-review-launchd.log</string>
+    <key>StandardErrorPath</key>
+    <string>REPLACE_WITH_YOUR_HOME_PATH/.claude/pr-review-launchd.log</string>
+
+    <!-- Do not run immediately on load — wait for the first scheduled time -->
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
